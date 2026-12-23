@@ -1,0 +1,472 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | BCA Student</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            background: #111c33;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        section {
+            padding: 100px 8%;
+            min-height: 100vh;
+        }
+
+        .home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .home-content h3 {
+            font-size: 25px;
+            color: #38bdf8;
+        }
+
+        .home-content h1 {
+            font-size: 48px;
+            margin: 15px 0;
+        }
+
+        .home-content p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .home-content span {
+            color: #38bdf8;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: #38bdf8;
+            color: #0f172a;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .profile {
+            width: 260px;
+            height: 260px;
+            border: 5px solid #38bdf8;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 100px;
+            background: #1e293b;
+            flex-shrink: 0;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 45px;
+        }
+
+        .heading span {
+            color: #38bdf8;
+        }
+
+        .about {
+            background: #111c33;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            color: #cbd5e1;
+            line-height: 2;
+            font-size: 17px;
+        }
+
+        .skills-container,
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-box,
+        .project-box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #334155;
+        }
+
+        .skill-box:hover,
+        .project-box:hover {
+            transform: translateY(-10px);
+            border-color: #38bdf8;
+        }
+
+        .skill-box h3,
+        .project-box h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .skill-box p,
+        .project-box p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .education {
+            background: #111c33;
+            text-align: center;
+        }
+
+        .education-box {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            background: #1e293b;
+            border-radius: 15px;
+            line-height: 2;
+        }
+
+        .education-box h3 {
+            color: #38bdf8;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+            margin: 15px;
+        }
+
+        .contact a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111c33;
+            color: #cbd5e1;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            cursor: pointer;
+            color: white;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #111c33;
+                padding: 20px;
+            }
+
+            nav.active {
+                display: flex;
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 12px;
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .home-content h1 {
+                font-size: 35px;
+            }
+
+            .profile {
+                width: 190px;
+                height: 190px;
+                font-size: 70px;
+            }
+
+            section {
+                padding: 100px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">MyPortfolio.</div>
+
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+        <nav id="navbar">
+            <a href="#home" onclick="closeMenu()">Home</a>
+            <a href="#about" onclick="closeMenu()">About</a>
+            <a href="#skills" onclick="closeMenu()">Skills</a>
+            <a href="#education" onclick="closeMenu()">Education</a>
+            <a href="#projects" onclick="closeMenu()">Projects</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section class="home" id="home">
+
+        <div class="home-content">
+            <h3>Hello, I'm</h3>
+
+            <h1>[Your Name]</h1>
+
+            <h3>BCA Final Year <span>Student</span></h3>
+
+            <p>
+                I am a passionate BCA final year student interested
+                in web development and programming. I enjoy learning
+                new technologies and building creative websites.
+                My goal is to become a skilled software developer.
+            </p>
+
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+
+        <div class="profile">
+            👨‍💻
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <h2 class="heading">About <span>Me</span></h2>
+
+        <p>
+            Hello! I am [Your Name], a Bachelor of Computer
+            Applications (BCA) final year student. I have a strong
+            interest in technology, web development and software
+            development. I have basic knowledge of HTML, CSS,
+            JavaScript, Python and database management.
+
+            I am always eager to learn new skills, improve my
+            technical knowledge and work on real-world projects.
+        </p>
+
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+
+        <h2 class="heading">My <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill-box">
+                <h3>HTML</h3>
+                <p>Creating structured and semantic web pages.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>CSS</h3>
+                <p>Designing attractive and responsive websites.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>JavaScript</h3>
+                <p>Adding interactive features to websites.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>Python</h3>
+                <p>Basic programming and problem solving.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>SQL</h3>
+                <p>Database management and SQL queries.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>Java</h3>
+                <p>Object-oriented programming fundamentals.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="education" id="education">
+
+        <h2 class="heading">My <span>Education</span></h2>
+
+        <div class="education-box">
+
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+
+            <p>Final Year Student</p>
+
+            <p>College Name: [Your College Name]</p>
+
+            <p>University: [Your University Name]</p>
+
+            <p>Year: 2023 - 2026</p>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+
+        <h2 class="heading">My <span>Projects</span></h2>
+
+        <div class="projects-container">
+
+            <div class="project-box">
+                <h3>Portfolio Website</h3>
+                <p>
+                    A personal responsive portfolio website
+                    created using HTML, CSS and JavaScript.
+                </p>
+            </div>
+
+            <div class="project-box">
+                <h3>Student Management System</h3>
+                <p>
+                    A student management application for
+                    maintaining student records and information.
+                </p>
+            </div>
+
+            <div class="project-box">
+                <h3>Online Shopping Website</h3>
+                <p>
+                    A basic shopping website design with
+                    product listings and an attractive interface.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+
+        <h2 class="heading">Contact <span>Me</span></h2>
+
+        <p>Email: <a href="mailto:yourmail@gmail.com">
+            yourmail@gmail.com</a></p>
+
+        <p>Phone: +91 XXXXX XXXXX</p>
+
+        <p>Location: Your City, India</p>
+
+        <a href="mailto:yourmail@gmail.com" class="btn">
+            Send Email
+        </a>
+
+    </section>
+
+    <footer>
+        <p>
+            Copyright © 2026 [Your Name] |
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navbar")
+                .classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("navbar")
+                .classList.remove("active");
+        }
+
+        // Welcome message
+        window.addEventListener("load", function() {
+            console.log("Welcome to my portfolio website!");
+        });
+    </script>
+
+</body>
+</html>
+
